@@ -268,12 +268,17 @@ async function speak(text,role){
  waiting=true;player.pause()
  $('audioStatus').textContent='Подготовка голоса…'
  try{
- const r=clip>=0?await fetch('/clips/y2-'+clip+'.wav'):await fetch('/voice',{method:'POST',headers:{Authorization:'Bearer '+encodeURIComponent($('pass').value),'Content-Type':'application/json'},body:JSON.stringify({text,role}),signal:AbortSignal.timeout(30000)})
+ const r=clip>=0?await fetch('/clips/v3-'+clip+'.wav'):await fetch('/voice',{method:'POST',headers:{Authorization:'Bearer '+encodeURIComponent($('pass').value),'Content-Type':'application/json'},body:JSON.stringify({text,role}),signal:AbortSignal.timeout(30000)})
  if(r.status===401)throw Error('Проверь пароль студии');if(!r.ok)throw Error('Голос недоступен ('+r.status+')')
  const b=await r.blob();const buffer=await b.arrayBuffer()
  if(id!==seq)return
  if(player.src.startsWith('blob:'))URL.revokeObjectURL(player.src)
  pcm=new Int16Array(buffer,44);lipsRole=role;words=text;player.src=URL.createObjectURL(b)
+ // Use native resampling only. Avoid pitch correction and time stretching.
+ if('preservesPitch' in player){
+  player.preservesPitch=false
+  player.playbackRate=role?1.06:1.08
+ }
  await player.play()
  $('audioStatus').textContent='Говорит '+names[role]
  }catch(e){if(id===seq){$('audioStatus').textContent=e.message;if(current?.paid&&mode==='chat')current.voiceFailed=true}}
