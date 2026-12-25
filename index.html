@@ -64,7 +64,7 @@
 <rect x="23" y="1078" width="674" height="180" rx="20" fill="#122636"/><text x="360" y="1116" font-size="24">ТОП ДОНАТЕРОВ</text><g id="rank"/>
 <g id="disco" style="cursor:pointer"><rect x="14" y="106" width="247" height="62" rx="19" fill="#653290" stroke="#ddafff"/><text x="137" y="145" font-size="21">20 ₽ · ДИСКОТЕКА</text></g>
 <g id="battle" style="cursor:pointer"><rect x="459" y="106" width="247" height="62" rx="19" fill="#a02a48" stroke="#ffb267"/><text x="582" y="145" font-size="21">25 ₽ · РЭП-БАТТЛ</text></g></svg>
-<footer><div id="fps">Замер частоты кадров…</div><input type="password" id="pass" placeholder="Пароль студии (не ключ API)" autocomplete="off"><div id="ai" role="status">Для ИИ открой адрес сервера и введи пароль</div><button id="loginDA">Войти через DonationAlerts</button><button id="connect">Принимать донаты</button><button id="retry" hidden>Повторить пропущенные донаты</button><div id="da" role="status">Демо · платежи не подключены</div><div id="tests"><input type="number" id="amount" value="50" step="0.01"><input id="donorText" maxlength="500" value="Как вы встретите Новый год?"><button id="testPay">Тест доната без оплаты</button></div><form id="chat"><b>Вопрос для ИИ</b><input required id="nick" maxlength="18" aria-label="Ник" value="Снежок"><input required id="msg" maxlength="54" aria-label="Вопрос" placeholder="Напиши вопрос" value="Вы боитесь Билла?"><button>Отправить</button><div id="notice" role="status"></div></form>В демо плашки запускают тест без оплаты<br><button id="vote">Написать «уйди»</button><button id="fast">+10 «уйди»</button><button onclick="location.reload()">Сначала</button><div id="status"></div></footer>
+<footer><label>Голос Диппера · ниже <input style="vertical-align:middle;width:38%;accent-color:#ffe5a7" type="range" min="100" max="130" value="119" id="dipperPitch"> выше <output id="pitchValue"></output></label><div id="fps">Замер частоты кадров…</div><input type="password" id="pass" placeholder="Пароль студии (не ключ API)" autocomplete="off"><div id="ai" role="status">Для ИИ открой адрес сервера и введи пароль</div><button id="loginDA">Войти через DonationAlerts</button><button id="connect">Принимать донаты</button><button id="retry" hidden>Повторить пропущенные донаты</button><div id="da" role="status">Демо · платежи не подключены</div><div id="tests"><input type="number" id="amount" value="50" step="0.01"><input id="donorText" maxlength="500" value="Как вы встретите Новый год?"><button id="testPay">Тест доната без оплаты</button></div><form id="chat"><b>Вопрос для ИИ</b><input required id="nick" maxlength="18" aria-label="Ник" value="Снежок"><input required id="msg" maxlength="54" aria-label="Вопрос" placeholder="Напиши вопрос" value="Вы боитесь Билла?"><button>Отправить</button><div id="notice" role="status"></div></form>В демо плашки запускают тест без оплаты<br><button id="vote">Написать «уйди»</button><button id="fast">+10 «уйди»</button><button onclick="location.reload()">Сначала</button><div id="status"></div></footer>
 <script>
 const $=id=>document.getElementById(id),scene=document.querySelector('svg');
 for(let i=0;i<10;i++)$('woods').innerHTML+='<use href="#tree" transform="translate('+i*80+' '+(440+i%3*34)+') scale(1.5)"/>';
@@ -249,6 +249,27 @@ function animateSpeech(now){
 
 const clips=[{"text":"Кто оставил следы на крыше?","role":0},{"text":"Я! Искала место для снеговика.","role":1},{"text":"А зачем ему такой длинный хвост?","role":0},{"text":"Это шарф. Я увлеклась.","role":1},{"text":"Что подарим Пухле на Новый год?","role":0},{"text":"Я связала ему четыре носочка!","role":1},{"text":"Тогда зачем пятый?","role":0},{"text":"Это для пятачка. Холодно же!","role":1},{"text":"В дневнике появилась новая карта.","role":0},{"text":"Там есть путь к моим печенькам?","role":1},{"text":"Крестик прямо на холодильнике.","role":0},{"text":"Ура! Я снова верю в науку.","role":1},{"text":"Чат, вы тоже слышали этот шорох?","role":0},{"text":"Кажется, кто-то ест мишуру.","role":1},{"text":"Пухля, отойди от ёлки!","role":0},{"text":"Пухля тут. Диппер, ёлка жуёт сама!","role":1},{"text":"На снегу написано «Привет».","role":0},{"text":"Ответь им, чего ты ждёшь?","role":1},{"text":"А если это послание из будущего?","role":0},{"text":"Тогда спроси, где мои варежки!","role":1},{"text":"Я бы на минуту вернулся в лето.","role":0},{"text":"Зачем? Мы же только нарядили ёлку!","role":1},{"text":"Я забыл, где закопал свой клад.","role":0},{"text":"Под ёлкой. Лопату я уже принесла.","role":1},{"text":"Зачем ты повесила на ёлку ложки?","role":0},{"text":"Это сигнализация от гномов.","role":1},{"text":"Но они же пролезут под ветками.","role":0},{"text":"Поэтому на полу лежат вилки!","role":1},{"text":"Лампочки мигают по азбуке Морзе.","role":0},{"text":"И что они говорят?","role":1},{"text":"«Хватит меня распутывать».","role":0},{"text":"У неё такой же характер, как у тебя!","role":1},{"text":"Мой рэп разморозит арктический лёд!","role":0},{"text":"А мой даже ёлку плясать позовёт!","role":1},{"text":"Я в чаще нашёл заколдованный клад!","role":0},{"text":"Там мой прошлогодний лежит шоколад!","role":1},{"text":"Мэйбл, Билл за окном!","role":0},{"text":"Он смотрит прямо на нас!","role":1},{"text":"Чат, пишите «уйди»!","role":0},{"text":"Скорее, пока окно цело!","role":1}]
 const player=new Audio()
+const pitchControl=$('dipperPitch')
+let dipperRate=119, playingRole=null
+try{
+ const saved=Number(localStorage.getItem('dipperPitchV1'))
+ if(Number.isInteger(saved)&&saved>=100&&saved<=130)dipperRate=saved
+}catch{}
+pitchControl.value=dipperRate
+$('pitchValue').textContent='+'+(dipperRate-100)+'%'
+function applyVoiceRate(role){
+ playingRole=role
+ if('preservesPitch' in player)player.preservesPitch=false
+ else if('webkitPreservesPitch' in player)player.webkitPreservesPitch=false
+ else return
+ player.playbackRate=role?1.06:dipperRate/100
+}
+pitchControl.oninput=()=>{
+ dipperRate=Number(pitchControl.value)
+ $('pitchValue').textContent='+'+(dipperRate-100)+'%'
+ if(playingRole===0)applyVoiceRate(0)
+ try{localStorage.setItem('dipperPitchV1',String(dipperRate))}catch{}
+}
 let lastTick=Date.now();let enabled=false,seq=0,waiting=false
 $('voice').innerHTML='<button id="sound">Включить голоса</button><div id="audioStatus" role="status"></div>'
 $('sound').onclick=()=>{
@@ -275,10 +296,7 @@ async function speak(text,role){
  if(player.src.startsWith('blob:'))URL.revokeObjectURL(player.src)
  pcm=new Int16Array(buffer,44);lipsRole=role;words=text;player.src=URL.createObjectURL(b)
  // Use native resampling only. Avoid pitch correction and time stretching.
- if('preservesPitch' in player){
-  player.preservesPitch=false
-  player.playbackRate=role?1.06:1.08
- }
+ applyVoiceRate(role)
  await player.play()
  $('audioStatus').textContent='Говорит '+names[role]
  }catch(e){if(id===seq){$('audioStatus').textContent=e.message;if(current?.paid&&mode==='chat')current.voiceFailed=true}}
