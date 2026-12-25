@@ -68,7 +68,7 @@ const $=id=>document.getElementById(id),scene=document.querySelector('svg');
 for(let i=0;i<10;i++)$('woods').innerHTML+='<use href="#tree" transform="translate('+i*80+' '+(440+i%3*34)+') scale(1.5)"/>';
 for(let i=0;i<18;i++){
 let color=['#ff926b','#ffe475','#80fcd3'][i%3];
-$('bulbs').innerHTML+='<circle stroke="none" fill="'+color+'" cx="'+(20+40*i)+'" cy="'+(15+42*Math.sin(i*Math.PI/17))+'" r="8" style="filter:drop-shadow(0 0 7px '+color+')"/>';
+$('bulbs').innerHTML+='<circle stroke="none" fill="'+color+'" cx="'+(20+40*i)+'" cy="'+(15+42*Math.sin(i*Math.PI/17))+'" r="8"/>';
 $('balls').innerHTML+='<circle fill="'+color+'" stroke-width="2" cx="'+(356+Math.cos(i*2.35)*(13+i*3.5))+'" cy="'+(554+i*12)+'" r="7"/>'}
 let points={},n=0,q=[],mode='',start=Date.now();
 function rank(){let a=Object.entries(points).sort((a,b)=>b[1]-a[1]);$('king').textContent=a.length?a[0].join(' • ')+' ₽':'Ждём первого доната';$('rank').innerHTML=a.slice(0,3).map(([k,v],i)=>'<text x="52" style="text-anchor:start" y="'+(1156+i*38)+'" font-size="24">'+(i+1)+'. '+k+'</text><text x="664" style="text-anchor:end" y="'+(1156+i*38)+'" font-size="24">'+v+' ₽</text>').join('')}
@@ -211,6 +211,9 @@ lastTick=Date.now();
  const chat=mode==='chat',asking=chat&&t<current.read,dance=mode==='dance',i=Math.floor(t/4)%4;
  const state=chat||mode==='thanks'?'':mode||(n<50?'panic':''); if(scene.getAttribute('class')!==state)scene.setAttribute('class',state);
  let who=chat?(asking?reader:1-reader):i%2;
+ const key=[state,mode,who,chat?Math.floor(t/6):dance?Math.floor(t):i,q.length,n,start,asking].join('|')
+ if(tick.previous===key)return
+ tick.previous=key
  $('d').classList.toggle('talk',!dance&&who===0);$('m').classList.toggle('talk',!dance&&who===1);
  let label=chat?names[who]+(asking?' • @'+current.nick+' спрашивает':' • ОТВЕТ'):dance?'ДИСКОТЕКА':(mode?'РЭП-БАТТЛ • ':'')+names[who];
  if(current?.cents&&mode)label=(chat?names[who]:mode==='thanks'?'СПАСИБО':dance?'ДИСКОТЕКА':'РЭП-БАТТЛ')+' • '+current.nick+' • '+current.cents/100+' ₽';
@@ -227,10 +230,10 @@ for(let [id,type,v] of [['disco','dance',20],['battle','rap',25]])$(id).onclick=
 tick();
 let previous=0,sample=0,frames=0;
 function frame(now){
- if(!sample)sample=now;
- if(now-previous>=50){tick();previous=now}
+ if(!sample){sample=now;frames=-1;}
+ if(now-previous>=100){tick();previous=now}
  frames++;
- if(now-sample>=1500){
+ if(now-sample>=3000){
  $('fps').textContent='Экран · '+Math.round(frames*1000/(now-sample))+' FPS · цель 60';
  frames=0;sample=now
  }
