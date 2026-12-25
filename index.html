@@ -40,7 +40,7 @@
 <path fill="#266489" stroke="none" d="M147 24L125 62L139 57L123 82L144 75V88H155V70L174 64L156 50L168 48Z"/>
 <use href="#eye" x="198" y="158"/><use href="#eye" x="137" y="161"/>
 <path d="M171 188C204 159 222 211 177 204" fill="#ffb293" stroke-width="3"/>
-<ellipse class="danger" cx="158" cy="228" rx="17" ry="20" fill="#51172a"/><g class="mouth"><path d="M125 215Q164 221 195 218C187 257 124 241 125 215" fill="#612632" stroke-width="3"/><path d="M128 217Q158 230 190 220" stroke="white"/></g>
+<g transform="translate(159 219) rotate(4)"><clipPath id="cut0"><path id="inside0"/></clipPath><path id="lip0" fill="#54202b" stroke-width="3"/><g clip-path="url(#cut0)" stroke="none"><ellipse id="tongue0" rx="16" ry="9" fill="#ef8283"/><g id="teeth0"><path d="M-39 -8H39V5Q0 14 -39 5Z" fill="#fffdf3"/></g></g></g>
 <path fill="#12635e" d="M21 405L35 328Q50 276 126 282Q221 270 243 335L258 405Z"/>
 <path d="M83 280Q140 300 202 274L212 305Q157 338 73 305Z" fill="#cd3547"/><text x="138" y="365" font-size="40">❄ ◆ ❄</text>
 </g></g>
@@ -52,7 +52,7 @@
 <use href="#eye" x="62" y="152"/><use href="#eye" x="120" y="153"/>
 <path d="M86 181C52 153 47 202 85 191" fill="#ffc19e" stroke-width="3"/>
 <circle cx="153" cy="196" r="15" fill="#ffa68c" stroke="none"/>
-<ellipse class="danger" cx="99" cy="220" rx="19" ry="22" fill="#51172a"/><g class="mouth"><path d="M59 202Q102 207 141 197L147 215Q85 260 59 202" fill="#602339" stroke-width="3"/><path d="M61 203Q97 207 140 199L142 211Q65 226 61 203" fill="white" stroke-width="2"/><path d="M74 210L127 208" stroke="#9ebaba"/></g>
+<g transform="translate(102 205) rotate(-5)"><clipPath id="cut1"><path id="inside1"/></clipPath><path id="lip1" fill="#54202b" stroke-width="3"/><g clip-path="url(#cut1)" stroke="none"><ellipse id="tongue1" rx="16" ry="9" fill="#ef8283"/><g id="teeth1"><path d="M-39 -8H39V5Q0 14 -39 5Z" fill="#fffdf3"/><path d="M-34 3Q0 8 34 3" fill="none" stroke="#71878c" stroke-width="1.5"/><path d="M-15 5h5m21 0h5" stroke="#93b3b0" stroke-width="5"/></g></g></g>
 <path d="M11 405Q-2 273 99 274Q242 253 261 405Z" fill="#cf2455"/>
 <rect x="44" y="263" width="146" height="47" rx="23" fill="#ef4264"/><text x="116" y="368" font-size="43">✦ ❄ ✦</text>
 <path d="M34 70Q17 -7 115 -3Q208 -18 261 39L212 27L208 71Z" fill="#e8394e"/><rect x="21" y="42" width="192" height="38" rx="19" fill="#fff5df"/><circle cx="260" cy="41" r="21" fill="ivory"/>
@@ -208,6 +208,45 @@ async function generate(item){
  }catch(e){$('ai').textContent=e.message;retryLater(item)}
  finally{busy=false;tick()}
 }
+let lipsRole=0,words='',speechStart=0,pcm=null,lastFrame=0
+const lips=[0,1].map(k=>({k,a:0,o:0,last:''}))
+function animateSpeech(now){
+ const dt=Math.max(1,Math.min(64,now-lastFrame));lastFrame=now
+ const seconds=enabled?player.currentTime:(Date.now()-speechStart)/1000
+ const length=enabled?player.duration:Math.min(3.9,words.length*.099+.2)
+ const ratio=seconds/length
+ const c=words[Math.floor(ratio*words.length)]||' '
+ let level=/[аеиоуыэюяё]/i.test(c)?.92:/[мбп\s.,!?]/i.test(c)?0:.34
+ if(enabled){
+  level=0
+  if(pcm&&!waiting&&!player.paused){
+   const pos=Math.floor(seconds*24000),end=Math.min(pos+840,pcm.length)
+   let energy=0
+   for(let j=pos;j<end;j+=4)energy+=(pcm[j]/32768)**2
+   level=Math.min(1,Math.max(0,(Math.sqrt(energy/210)-.007)*10))
+  }
+ }
+ for(const face of lips){
+  const k=face.k,live=mode!=='dance'&&k===lipsRole
+  const scared=!mode&&active
+  const target=live?level:0
+  face.a+=(target-face.a)*(1-Math.exp(-dt/(target>face.a?33:57)))
+  face.o+=((live&&/[оуёю]/i.test(c)?1:0)-face.o)*(1-Math.exp(-dt/45))
+  const a=Math.round(face.a*40)/40,o=Math.round(face.o*20)/20
+  const key=[a,o,scared].join()
+  if(key===face.last)continue
+  face.last=key
+  const w=(k?37:30)*(1-.51*o)*(scared?.63:1)+a*3
+  const h=(scared?11:0)+a*29, curve=scared?-6:6-6*o
+  const top='M'+(-w)+' 0 Q0 '+curve+' '+w+' 0'
+  const outline=top+' C'+w+' '+(h*1.35+curve*.5)+' '+(-w)+' '+(h*1.35+curve*.5)+' '+(-w)+' 0Z'
+  $('lip'+k).setAttribute('d',h<2?top:outline)
+  $('inside'+k).setAttribute('d',h<2?'M0 0Z':outline)
+  $('tongue'+k).setAttribute('cy',h+curve*.5+3)
+  $('teeth'+k).setAttribute('opacity',h<5||o>.75?'0':'1')
+ }
+}
+
 const player=new Audio()
 let lastTick=Date.now();let enabled=false,seq=0,waiting=false
 $('voice').innerHTML='<button id="sound">Включить голоса</button><div id="audioStatus" role="status"></div>'
@@ -229,10 +268,10 @@ async function speak(text,role){
  try{
  const r=await fetch('/voice',{method:'POST',headers:{Authorization:'Bearer '+encodeURIComponent($('pass').value),'Content-Type':'application/json'},body:JSON.stringify({text,role}),signal:AbortSignal.timeout(30000)})
  if(!r.ok)throw Error('Голос недоступен ('+r.status+')')
- const b=await r.blob()
+ const b=await r.blob();const buffer=await b.arrayBuffer()
  if(id!==seq)return
  if(player.src.startsWith('blob:'))URL.revokeObjectURL(player.src)
- player.src=URL.createObjectURL(b)
+ pcm=new Int16Array(buffer,44);lipsRole=role;words=text;player.src=URL.createObjectURL(b)
  await player.play()
  $('audioStatus').textContent='Говорит '+names[role]
  }catch(e){if(id===seq){$('audioStatus').textContent=e.message;if(current?.paid&&mode==='chat')current.voiceFailed=true}}
@@ -258,6 +297,7 @@ lastTick=Date.now();
  if($('speaker').textContent!==label)$('speaker').textContent=label;
  let text=mode==='thanks'?'Спасибо за поддержку!':chat?(asking?current.parts[Math.floor(t/6)]:current.answer):dance?'Танцуем ещё '+Math.ceil(30-t)+' сек':(mode?rap:active?['Мэйбл, Билл за окном!','Он смотрит прямо на нас!','Чат, пишите «уйди»!','Скорее, пока окно цело!']:topic.slice(1))[i];
  let marker=chat?(asking?String(Math.floor(t/6)):'answer'):'';if($('line').textContent!==text||$('line').dataset.marker!==marker){$('line').dataset.marker=marker;
+lipsRole=who;words=text;speechStart=Date.now();pcm=null;
 if(!dance&&!busy)speak(((chat&&asking&&t<6)||mode==='thanks'?current.nick+'. ':'')+text,who);
  $('line').textContent=text;
  for(let id of ['line','speaker']){let el=$(id);el.setAttribute('font-size',id==='line'?25:21);let w=el.getComputedTextLength?.();if(w>636)el.setAttribute('font-size',Math.floor((id==='line'?25:21)*636/w))}
@@ -270,7 +310,7 @@ let previous=0,sample=0,frames=0;
 function frame(now){
  if(!sample){sample=now;frames=-1;}
  if(now-previous>=100){tick();previous=now}
- frames++;
+ animateSpeech(now);frames++;
  if(now-sample>=3000){
  $('fps').textContent='Экран · '+Math.round(frames*1000/(now-sample))+' FPS · цель 60';
  frames=0;sample=now
