@@ -1,0 +1,241 @@
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>Гравити Фолз • Снежный эфир</title>
+<style>body{margin:0;background:#100e18;color:white;font:16px system-ui;text-align:center}svg,footer{width:min(100%,56.25vh,720px);margin:auto;display:block}button{padding:12px;background:#ffe5a7;border:0;border-radius:12px;font-weight:bold;margin:4px}text{stroke:none;fill:#fff4d4;font-family:Arial,sans-serif;font-weight:800;text-anchor:middle}.eye,.mouth,.host{transform-box:fill-box;transform-origin:center}.eye{animation:blink 4s infinite}#m .eye{animation-delay:-1s}@keyframes blink{95%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}.mouth{transform:scaleY(.18)}.talk .mouth{animation:say .32s infinite alternate}@keyframes say{to{transform:scaleY(1)}}.host{transform-origin:center bottom;animation:breathe 3s ease-in-out infinite alternate}@keyframes breathe{to{transform:translateY(-5px) rotate(1deg)}}.dance .host{animation:dance .44s ease-in-out infinite alternate}.dance #m{animation-delay:-.44s}@keyframes dance{from{transform:rotate(-7deg)}to{transform:translateY(-32px) rotate(7deg)}}#lights{opacity:0}.dance #lights{opacity:.42;animation:none}@keyframes color{to{filter:hue-rotate(360deg)}}.rap .talk{animation:breathe .2s infinite alternate}#snow{animation:fall 5s linear infinite}@keyframes fall{to{transform:translateY(120px)}}footer{padding:10px 0}.danger{display:none}.panic .danger{display:inline}.panic .mouth{display:none}.panic .eye{animation:none;transform:scale(1.06)}.panic .host{animation:shake .17s infinite alternate}@keyframes shake{to{transform:translate(2px,-3px)}}#bill{animation:hover 2s infinite alternate ease-in-out}@keyframes hover{to{transform:translateY(-13px)}}#storm{animation:storm 1.8s infinite alternate}@keyframes storm{to{opacity:.52}}input{display:block;width:90%;margin:8px auto;padding:10px;box-sizing:border-box;font:16px system-ui;border-radius:10px}form{padding:10px;background:#1a2539;margin-bottom:12px}#fps{font:14px monospace;color:#84efd2;margin-bottom:12px}.host,#snow,#bill{will-change:transform}.talk .mouth{animation:say .17s ease-in-out infinite alternate}.dance #lights{animation:glow 1.6s ease-in-out infinite alternate;fill:#ff459a}@keyframes glow{from{opacity:.08}to{opacity:.36}}.dance #blue{animation:glow 1.6s ease-in-out infinite alternate-reverse}#blue{opacity:0}#m.host{animation-delay:-.65s}.panic #m.host{animation-delay:-.12s}</style>
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg" stroke="#291724" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#122344"/><stop offset="1" stop-color="#7acddd"/></linearGradient>
+<linearGradient id="gold" x2="0" y2="1"><stop stop-color="#ffed96"/><stop offset="1" stop-color="#dc872b"/></linearGradient>
+<pattern id="wood" width="720" height="70" patternUnits="userSpaceOnUse"><rect width="720" height="70" fill="#673631"/><path d="M0 6H720M0 26Q90 12 190 26T400 24M480 52Q610 34 720 54" stroke="#914b37" fill="none"/></pattern>
+<pattern id="flakes" width="93" height="120" patternUnits="userSpaceOnUse" stroke="none" fill="white"><circle r="4" cx="33" cy="12"/><circle r="2" cx="78" cy="80"/><circle r="3" cx="10" cy="64"/></pattern>
+<clipPath id="window"><rect x="76" y="146" width="568" height="634" rx="158"/></clipPath>
+<g id="tree"><path d="M0 0L-39 84H-22L-62 150H-41L-88 227H88L41 150H62L22 84H39Z" fill="#164742"/><path d="M-39 84L0 0L39 84L5 55L-5 69L-14 60Z" fill="#d0edec" stroke="none"/></g>
+<g id="mic"><path d="M0 0V99M-39 100H39M-37 -45V-10Q0 45 37 -10V-45" fill="none" stroke="#161827" stroke-width="13"/><rect x="-28" y="-97" width="56" height="100" rx="27" fill="#323245"/><path d="M-15 -74H15M-16 -60H16M-14 -46H14" stroke="#82879b"/><circle cy="-20" r="5" fill="#ff6854" stroke="none"/></g>
+<g id="eye"><g class="eye"><circle r="34" fill="white" stroke-width="3.5"/><circle r="7" stroke="none" fill="#19131c"/></g></g>
+</defs>
+<rect width="720" height="1280" fill="url(#wood)"/>
+<g clip-path="url(#window)"><rect width="720" height="800" fill="url(#sky)"/><circle cx="356" cy="420" r="61" fill="#fff1ba" stroke="none"/><g id="woods"/><rect id="snow" y="-120" width="720" height="920" fill="url(#flakes)" stroke="none"/><path d="M237 100V800M483 100V800M0 515H720" stroke="#48262b" stroke-width="14"/></g>
+<rect x="76" y="146" width="568" height="634" rx="158" fill="none" stroke="#321928" stroke-width="22"/>
+<path d="M0 8Q360 90 720 8" fill="none"/><g id="bulbs"/>
+<g aria-label="LIVE" fill="none"><path d="M296 41V68M424 41V68" stroke="#241321" stroke-width="8"/><rect x="270" y="66" width="180" height="100" rx="17" fill="#300f23" stroke="#160e1b" stroke-width="7"/><rect x="274" y="70" width="172" height="92" rx="13" stroke="#ed5464" stroke-width="3"/><path d="M288 89V143H312M326 89V143M343 89L360 143L377 89M430 89H398V143H430M398 115H425" stroke-width="32" stroke="#ff003e" opacity="0.1"/><path d="M288 89V143H312M326 89V143M343 89L360 143L377 89M430 89H398V143H430M398 115H425" stroke-width="23" stroke="#ff0033" opacity="0.2"/><path d="M288 89V143H312M326 89V143M343 89L360 143L377 89M430 89H398V143H430M398 115H425" stroke-width="16" stroke="#ff173d" opacity="0.4"/><path d="M288 89V143H312M326 89V143M343 89L360 143L377 89M430 89H398V143H430M398 115H425" stroke-width="11" stroke="#ff3745" opacity="0.8"/><path d="M288 89V143H312M326 89V143M343 89L360 143L377 89M430 89H398V143H430M398 115H425" stroke-width="7" stroke="#ff7865" opacity="1"/><path d="M288 89V143H312M326 89V143M343 89L360 143L377 89M430 89H398V143H430M398 115H425" stroke-width="3" stroke="#fffbdc" opacity="1"/></g>
+<rect x="38" y="183" width="644" height="143" rx="24" fill="#112639" stroke="#f4c274"/>
+<text x="360" y="222" font-size="23" style="fill:#ffd376" id="quest">КВЕСТ • ИЗГОНИ БИЛЛА ШИФРА</text>
+<text x="360" y="265" font-size="32" id="task">Напиши «уйди» в чат</text>
+<rect x="76" y="284" width="450" height="18" rx="9" fill="#455069" stroke="none"/><rect id="bar" x="76" y="284" width="0" height="18" rx="9" fill="#41eac5" stroke="none"/><text id="score" x="599" y="304" font-size="27">0/50</text>
+<use href="#tree" transform="translate(356 516) scale(1.17)"/><text x="356" y="541" font-size="52" style="fill:#ffdb58">★</text><g id="balls"/>
+<g class="danger"><rect x="90" y="332" width="540" height="440" fill="#ae001f" opacity=".69" stroke="none" clip-path="url(#window)"/>
+<path id="storm" d="M88 382L185 406L168 374L275 429L204 414L214 449Z M635 347L536 397L549 367L441 449L514 421L505 445Z M295 626L338 562L317 577L348 517" stroke="#ffcc64" stroke-width="3" fill="#ff8546"/>
+<g id="bill"><g transform="translate(360 402)" stroke="#180e18" stroke-width="7">
+<path d="M-50 86Q-109 109 -109 55M-123 47Q-109 66 -96 45M-109 55V37M50 86Q109 109 109 55M123 47Q109 66 96 45M109 55V37M-20 130Q-44 188 -10 167V184M20 130Q44 188 10 167V184" fill="none"/>
+<path d="M0 0L-82 138H82Z" fill="#ffdf12"/><path d="M-55 99H55M-65 117H65M-40 99V117M43 99V117M-53 117V134M36 117V134" stroke="#d49712" stroke-width="2"/>
+<path d="M-15 101L15 119V101L-15 119Z M-9 -4L-11 -53H11L9 -4ZM-21 -4H21" fill="black"/>
+<path d="M-30 68Q0 29 30 68Q0 105 -30 68Z" fill="white" stroke-width="3"/><ellipse cy="67" rx="3" ry="15" stroke="none"/><path d="M-16 53L-20 46M0 48V40M16 53L20 46M0 88V95" stroke-width="2"/></g></g></g>
+<g transform="translate(14 406) scale(1.13)"><g class="host" id="d">
+<path fill="#763f29" d="M116 258Q31 260 27 215Q-3 243 14 178Q-18 181 34 140L182 79L212 174Z"/>
+<path fill="#ffd1ad" d="M78 120L202 71L219 168C284 241 221 301 135 277L91 237C29 257 18 153 77 191Z"/>
+<path fill="#763f29" d="M71 141Q100 217 79 208L69 191L57 181M168 92Q224 147 215 102Q260 122 223 76Z"/>
+<path fill="#3977a1" d="M31 149Q-4 70 51 49L136 9Q157 0 204 31Q222 39 221 78Z"/>
+<path fill="#fffaf0" d="M63 138Q32 59 74 37L138 8Q154 0 208 32Q225 42 220 79Z"/>
+<path fill="#3977a1" d="M63 138Q91 170 188 104Q292 58 273 42Q262 26 63 138Z"/>
+<path fill="#266489" stroke="none" d="M147 24L125 62L139 57L123 82L144 75V88H155V70L174 64L156 50L168 48Z"/>
+<use href="#eye" x="198" y="158"/><use href="#eye" x="137" y="161"/>
+<path d="M171 188C204 159 222 211 177 204" fill="#ffb293" stroke-width="3"/>
+<ellipse class="danger" cx="158" cy="228" rx="17" ry="20" fill="#51172a"/><g class="mouth"><path d="M125 215Q164 221 195 218C187 257 124 241 125 215" fill="#612632" stroke-width="3"/><path d="M128 217Q158 230 190 220" stroke="white"/></g>
+<path fill="#12635e" d="M21 405L35 328Q50 276 126 282Q221 270 243 335L258 405Z"/>
+<path d="M83 280Q140 300 202 274L212 305Q157 338 73 305Z" fill="#cd3547"/><text x="138" y="365" font-size="40">❄ ◆ ❄</text>
+</g></g>
+<g transform="translate(396 416) scale(1.12)"><g class="host" id="m">
+<path fill="#75432d" d="M35 171Q-5 18 113 10Q262 -9 263 147L271 270Q332 372 230 376L78 349Z"/>
+<path d="M163 15Q235 119 194 204L215 206Q256 93 187 21Z" fill="#ed385f"/>
+<path fill="#ffdabf" d="M29 153Q103 105 129 59Q134 145 185 178C226 123 268 230 191 225C162 301 16 269 15 218Q14 193 29 153Z"/>
+<path d="M28 140L14 124M30 151L9 137M143 143L160 129M143 154L164 142" fill="none" stroke-width="3"/>
+<use href="#eye" x="62" y="152"/><use href="#eye" x="120" y="153"/>
+<path d="M86 181C52 153 47 202 85 191" fill="#ffc19e" stroke-width="3"/>
+<circle cx="153" cy="196" r="15" fill="#ffa68c" stroke="none"/>
+<ellipse class="danger" cx="99" cy="220" rx="19" ry="22" fill="#51172a"/><g class="mouth"><path d="M59 202Q102 207 141 197L147 215Q85 260 59 202" fill="#602339" stroke-width="3"/><path d="M61 203Q97 207 140 199L142 211Q65 226 61 203" fill="white" stroke-width="2"/><path d="M74 210L127 208" stroke="#9ebaba"/></g>
+<path d="M11 405Q-2 273 99 274Q242 253 261 405Z" fill="#cf2455"/>
+<rect x="44" y="263" width="146" height="47" rx="23" fill="#ef4264"/><text x="116" y="368" font-size="43">✦ ❄ ✦</text>
+<path d="M34 70Q17 -7 115 -3Q208 -18 261 39L212 27L208 71Z" fill="#e8394e"/><rect x="21" y="42" width="192" height="38" rx="19" fill="#fff5df"/><circle cx="260" cy="41" r="21" fill="ivory"/>
+</g></g>
+<rect y="838" width="720" height="72" fill="#aa5e39"/><use href="#mic" transform="translate(221 769) rotate(16)"/><use href="#mic" transform="translate(478 769) rotate(-16)"/>
+<rect class="danger" width="720" height="1280" fill="#ff0022" opacity=".18" stroke="none" pointer-events="none"/><rect id="blue" x="0" y="334" width="720" height="556" fill="#35deff" stroke="none"/><rect id="lights" y="334" width="720" height="556" fill="url(#sky)"/>
+<rect x="22" y="879" width="676" height="83" rx="20" fill="#131e31"/><text id="speaker" x="360" y="909" font-size="21" style="fill:#62e7d0"/><text id="line" x="360" y="943" font-size="25"/>
+<rect x="23" y="976" width="674" height="88" rx="22" fill="url(#gold)"/><text x="360" y="1010" font-size="24" style="fill:#57261b">♛ КОРОЛЬ ГРАВИТИ ФОЛЗ ♛</text><text id="king" x="360" y="1046" font-size="30" style="fill:#321727"/>
+<rect x="23" y="1078" width="674" height="180" rx="20" fill="#122636"/><text x="360" y="1116" font-size="24">ТОП ДОНАТЕРОВ</text><g id="rank"/>
+<g id="disco" style="cursor:pointer"><rect x="14" y="106" width="247" height="62" rx="19" fill="#653290" stroke="#ddafff"/><text x="137" y="145" font-size="21">20 ₽ · ДИСКОТЕКА</text></g>
+<g id="battle" style="cursor:pointer"><rect x="459" y="106" width="247" height="62" rx="19" fill="#a02a48" stroke="#ffb267"/><text x="582" y="145" font-size="21">25 ₽ · РЭП-БАТТЛ</text></g></svg>
+<footer><div id="fps">Замер частоты кадров…</div><section id="voice"></section><input type="password" id="pass" placeholder="Пароль студии (не ключ API)" autocomplete="off"><div id="ai" role="status">Для ИИ открой адрес сервера и введи пароль</div><button id="loginDA">Войти через DonationAlerts</button><button id="connect">Принимать донаты</button><button id="retry" hidden>Повторить пропущенные донаты</button><div id="da" role="status">Демо · платежи не подключены</div><div id="tests"><input type="number" id="amount" value="50" step="0.01"><input id="donorText" maxlength="500" value="Как вы встретите Новый год?"><button id="testPay">Тест доната без оплаты</button></div><form id="chat"><b>Вопрос для ИИ</b><input required id="nick" maxlength="18" aria-label="Ник" value="Снежок"><input required id="msg" maxlength="54" aria-label="Вопрос" placeholder="Напиши вопрос" value="Вы боитесь Билла?"><button>Отправить</button><div id="notice" role="status"></div></form>В демо плашки запускают тест без оплаты<br><button id="vote">Написать «уйди»</button><button id="fast">+10 «уйди»</button><button onclick="location.reload()">Сначала</button><div id="status"></div></footer>
+<script>
+const $=id=>document.getElementById(id),scene=document.querySelector('svg');
+for(let i=0;i<10;i++)$('woods').innerHTML+='<use href="#tree" transform="translate('+i*80+' '+(440+i%3*34)+') scale(1.5)"/>';
+for(let i=0;i<18;i++){
+let color=['#ff926b','#ffe475','#80fcd3'][i%3];
+$('bulbs').innerHTML+='<circle stroke="none" fill="'+color+'" cx="'+(20+40*i)+'" cy="'+(15+42*Math.sin(i*Math.PI/17))+'" r="8" style="filter:drop-shadow(0 0 7px '+color+')"/>';
+$('balls').innerHTML+='<circle fill="'+color+'" stroke-width="2" cx="'+(356+Math.cos(i*2.35)*(13+i*3.5))+'" cy="'+(554+i*12)+'" r="7"/>'}
+let points={},n=0,q=[],mode='',start=Date.now();
+function rank(){let a=Object.entries(points).sort((a,b)=>b[1]-a[1]);$('king').textContent=a.length?a[0].join(' • ')+' ₽':'Ждём первого доната';$('rank').innerHTML=a.slice(0,3).map(([k,v],i)=>'<text x="52" style="text-anchor:start" y="'+(1156+i*38)+'" font-size="24">'+(i+1)+'. '+k+'</text><text x="664" style="text-anchor:end" y="'+(1156+i*38)+'" font-size="24">'+v+' ₽</text>').join('')}
+rank();
+$('vote').onclick=()=>{$('bar').setAttribute('width',9*++n);$('score').textContent=n+'/50';if(n===50){$('quest').textContent='КВЕСТ ЗАВЕРШЁН';$('task').textContent='Билл исчез! Спасибо, чат!';$('vote').disabled=true;$('fast').disabled=true;tick()}}
+$('fast').onclick=()=>{for(let j=0;j<10&&n<50;j++)$('vote').onclick();tick()};const lines=['За окном кто-то ходит по снегу…','Может, это мой снеговик ожил?','Тогда откуда у него лыжи?','Я подарила ему их на Новый год!'],rap=['Мой рэп разморозит арктический лёд!','А мой даже ёлку плясать позовёт!','Я в чаще нашёл заколдованный клад!','Там мой прошлогодний лежит шоколад!'];
+let reader=0,current=null;
+const names=['ДИППЕР','МЭЙБЛ'];
+function blocked(s){
+ const a=s.normalize('NFKC').toLowerCase().replace(/ё/g,'е');
+ const b=a.replace(/[aceopxykmtbh03@4]/g,c=>'асеорхукмтвно за ч'.replaceAll(' ','')['aceopxykmtbh03@4'.indexOf(c)]).replace(/[^а-яa-z0-9]/g,'').replace(/(.)\1+/g,'$1');
+ return /[卐卍]|1488|heil|hitler|nazi|whitepower|siegheil|fuck|shit|bitch|suka|blya|huy|khuy|pizd|ebat/i.test(a.replace(/[^a-z0-9卐卍]/g,''))||/ху[ийяеюл]|хер|пизд|пезд|бля|блеа|еба|ебу|еби|ебл|ебн|ебт|ебы|ебс|ебет|ебан|ебал|ебуч|ебц|ебок|уеб|наеб|заеб|долбоеб|сука|суки|сучк|мудак|гандон|пид[оае]|шлюх|мраз|гитлер|фюрер|наци[зск]|нацист|фашис|зигха|зигхе|хайль|хаилг|рейх|свастик|белаявласть|смертьвсем|148|1488/.test(b)
+}
+function submitQuestion(nick,msg){
+ nick=nick.trim().replace(/^@/,'');msg=msg.trim();
+ if(!/^[a-zа-яё0-9_.-]{1,18}$/iu.test(nick)||!msg||msg.length>54||blocked(nick)||blocked(msg)||blocked(nick+' '+msg)||/[\u200b-\u200f\u202a-\u202e\u2066-\u2069]/.test(msg))return 'Пропущено фильтром';
+ if(/^уйди[!.]*$/i.test(msg)){if(n<50)$('vote').onclick();return 'Команда принята'}
+ if(q.length>=20)return 'Очередь заполнена';
+ if(location.protocol==='file:')return 'Для ИИ открой сайт на Render'
+ if(!$('pass').value)return 'Введи пароль студии'
+ q.push({nick,msg});tick();return 'Вопрос в очереди'
+}
+$('chat').onsubmit=e=>{e.preventDefault();$('notice').textContent=submitQuestion($('nick').value,$('msg').value);$('msg').value=''};
+function route(d){
+ const cents=Math.round(Number(d.amount)*100)
+ if(d.currency!=='RUB'||!Number.isSafeInteger(cents)||cents<=0||Math.abs(cents-d.amount*100)>0.00001)return null
+ let nick=String(d.username||'Аноним').trim()
+ const msg=d.message_type==='text'?String(d.message||'').replace(/\s+/gu,' ').trim():''
+ const unsafe=blocked(nick)||blocked(msg)||blocked(nick+' '+msg)||/[<>\p{Cf}]/u.test(msg)
+ nick=blocked(nick)?'Аноним':nick.replace(/[^а-яёa-z0-9 ._-]/giu,'').trim().slice(0,18)||'Аноним'
+ const type=cents===2000?'dance':cents===2500?'rap':(!unsafe&&msg&&msg.length<=500?'chat':'thanks')
+ return {id:d.id,nick,cents,type,msg:type==='chat'?msg:''}
+}
+let connected=false,polling=false,cursor=null,paid=[],failed=[],totals=Object.create(null)
+if(location.hash==='#authorized')$('da').textContent='Вход выполнен. Введи пароль студии и нажми «Принимать донаты»'
+$('loginDA').onclick=async()=>{
+ try{
+ const r=await fetch('/login',{method:'POST',headers:{Authorization:'Bearer '+encodeURIComponent($('pass').value)}})
+ const data=await r.json()
+ if(!r.ok)throw Error(data.error||'Проверь пароль студии')
+ location.assign(data.url)
+ }catch(e){$('da').textContent=e.message}
+}
+const storeKey='podcast-donations-v1'
+function save(){
+ try{localStorage.setItem(storeKey,JSON.stringify({cursor,paid,totals,failed}))}catch{$('da').textContent='Хранилище недоступно'}
+}
+function credit(item){
+ totals[item.nick]=(totals[item.nick]||0)+item.cents
+ points=Object.fromEntries(Object.entries(totals).map(([k,v])=>[k,v/100]));rank()
+}
+function finish(item){
+ if(item?.paid){paid=paid.filter(p=>p.id!==item.id);save()}
+}
+function retryLater(item){
+ if(item?.paid){failed.push(item);finish(item);$('retry').hidden=false}
+}
+$('retry').onclick=()=>{for(const item of failed){delete item.voiceFailed;paid.push(item);q.push(item)}failed=[];save();$('retry').hidden=true;tick()}
+async function poll(){
+ if(!connected||polling)return
+ polling=true
+ try{
+ const r=await fetch('/donations',{method:'POST',headers:{Authorization:'Bearer '+encodeURIComponent($('pass').value),'Content-Type':'application/json'},body:JSON.stringify({after:cursor})})
+ const data=await r.json()
+ if(!r.ok)throw Error(data.error||'Проверь пароль студии')
+ for(const item of data.events){item.paid=true;credit(item);paid.push(item);q.push(item)}
+ cursor=data.cursor;save();$('da').textContent='DonationAlerts подключён · ожидают '+paid.length+' · ошибок '+failed.length;tick()
+ }catch(e){$('da').textContent=e.message}
+ finally{polling=false}
+}
+$('connect').onclick=()=>{
+ if(connected){location.reload();return}
+ if(!$('pass').value){$('da').textContent='Введи пароль студии';return}
+ if(mode||q.length||busy){$('da').textContent='Дождись завершения демо';return}
+ connected=true
+ $('connect').textContent='Отключить и перезагрузить'
+ $('tests').hidden=true
+ try{const state=JSON.parse(localStorage.getItem(storeKey));if(state){cursor=state.cursor;paid=state.paid;totals=Object.assign(Object.create(null),state.totals);failed=state.failed}}catch{}
+ points=Object.fromEntries(Object.entries(totals).map(([k,v])=>[k,v/100]));rank()
+ $('retry').hidden=!failed.length
+ q.push(...paid);poll()
+}
+setInterval(poll,10000)
+$('testPay').onclick=()=>{
+ if(connected)return
+ const item=route({id:0,amount:$('amount').value,currency:'RUB',username:$('nick').value,message_type:'text',message:$('donorText').value})
+ if(!item){$('da').textContent='Проверь сумму';return}
+ credit(item);q.push(item);$('da').textContent='Тест без оплаты';tick()
+}
+
+let busy=false
+async function generate(item){
+ busy=true;$('ai').textContent='ИИ готовит ответ…'
+ try{
+ const r=await fetch('/ask',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+encodeURIComponent($('pass').value)},body:JSON.stringify({...item,role:1-reader}),signal:AbortSignal.timeout(30000)})
+ const data=await r.json()
+ if(!r.ok||!data.answer)throw Error(data.error||'Ошибка сервера')
+ q.unshift({...item,answer:data.answer});$('ai').textContent='Ответ получен от Gemini'
+ }catch(e){$('ai').textContent=e.message;retryLater(item)}
+ finally{busy=false;tick()}
+}
+const player=new Audio()
+let lastTick=Date.now();let enabled=false,seq=0,waiting=false
+$('voice').innerHTML='<button id="sound">Включить голоса</button><div id="audioStatus" role="status"></div>'
+$('sound').onclick=()=>{
+ enabled=!enabled
+ $('sound').textContent=enabled?'Отключить голоса':'Включить голоса'
+ if(enabled){
+ player.src='data:audio/wav;base64,UklGRigAAABXQVZFZm10IBAAAAABAAEAgD4AAAB9AAACABAAZGF0YQQAAAAAAAAA'
+ player.play().catch(()=>{})
+ speak($('line').textContent,$('speaker').textContent.startsWith('МЭЙБЛ')?1:0)
+ }else{seq++;player.pause();waiting=false;$('audioStatus').textContent=''}
+}
+async function speak(text,role){
+ if(!enabled)return
+ if(!$('pass').value){$('audioStatus').textContent='Сначала введи пароль студии';return}
+ const id=++seq
+ waiting=true;player.pause()
+ $('audioStatus').textContent='Подготовка голоса…'
+ try{
+ const r=await fetch('/voice',{method:'POST',headers:{Authorization:'Bearer '+encodeURIComponent($('pass').value),'Content-Type':'application/json'},body:JSON.stringify({text,role}),signal:AbortSignal.timeout(30000)})
+ if(!r.ok)throw Error('Голос недоступен ('+r.status+')')
+ const b=await r.blob()
+ if(id!==seq)return
+ if(player.src.startsWith('blob:'))URL.revokeObjectURL(player.src)
+ player.src=URL.createObjectURL(b)
+ await player.play()
+ $('audioStatus').textContent='Говорит '+names[role]
+ }catch(e){if(id===seq){$('audioStatus').textContent=e.message;if(current?.paid&&mode==='chat')current.voiceFailed=true}}
+ finally{if(id===seq)waiting=false}
+}
+player.onended=()=>{$('audioStatus').textContent=''}
+
+function tick(){
+ let t=(Date.now()-start)/1000;
+if(enabled&&mode!=='dance'&&mode!=='rap'&&(waiting||!player.paused)){start+=Math.max(0,Date.now()-lastTick);t=(Date.now()-start)/1000}
+lastTick=Date.now();
+ if(mode&&t>=(mode==='dance'?30:mode==='chat'?current.read+Math.max(5,current.answer.length/12):mode==='thanks'?5:8)){if(mode==='chat')reader=1-reader;if(current?.voiceFailed)retryLater(current);else finish(current);seq++;player.pause();waiting=false;mode='';current=null}
+ if(!mode&&!busy&&q.length&&!(enabled&&(waiting||!player.paused))){current=q.shift();if(typeof current==='object'&&(!current.type||current.type==='chat')&&!current.answer){const pending=current;current=null;generate(pending);return}mode=typeof current==='string'?current:current.type||'chat';if(mode==='chat'){current.parts=current.msg.match(/.{1,46}(?:\s|$)|.{1,46}/gu)||[current.msg];current.read=current.parts.length*6}seq++;player.pause();waiting=false;$('line').textContent='';start=Date.now();t=0}
+ const chat=mode==='chat',asking=chat&&t<current.read,dance=mode==='dance',i=Math.floor(t/4)%4;
+ const state=chat||mode==='thanks'?'':mode||(n<50?'panic':''); if(scene.getAttribute('class')!==state)scene.setAttribute('class',state);
+ let who=chat?(asking?reader:1-reader):i%2;
+ $('d').classList.toggle('talk',!dance&&who===0);$('m').classList.toggle('talk',!dance&&who===1);
+ let label=chat?names[who]+(asking?' • @'+current.nick+' спрашивает':' • ОТВЕТ'):dance?'ДИСКОТЕКА':(mode?'РЭП-БАТТЛ • ':'')+names[who];
+ if(current?.cents&&mode)label=(chat?names[who]:mode==='thanks'?'СПАСИБО':dance?'ДИСКОТЕКА':'РЭП-БАТТЛ')+' • '+current.nick+' • '+current.cents/100+' ₽';
+ if($('speaker').textContent!==label)$('speaker').textContent=label;
+ let text=mode==='thanks'?'Спасибо за поддержку!':chat?(asking?current.parts[Math.floor(t/6)]:current.answer):dance?'Танцуем ещё '+Math.ceil(30-t)+' сек':(mode?rap:n<50?['Мэйбл, Билл за окном!','Он смотрит прямо на нас!','Чат, пишите «уйди»!','Скорее, пока окно цело!']:lines)[i];
+ let marker=chat?(asking?String(Math.floor(t/6)):'answer'):'';if($('line').textContent!==text||$('line').dataset.marker!==marker){$('line').dataset.marker=marker;
+if(!dance&&!busy)speak(((chat&&asking&&t<6)||mode==='thanks'?current.nick+'. ':'')+text,who);
+ $('line').textContent=text;
+ for(let id of ['line','speaker']){let el=$(id);el.setAttribute('font-size',id==='line'?25:21);let w=el.getComputedTextLength?.();if(w>636)el.setAttribute('font-size',Math.floor((id==='line'?25:21)*636/w))}
+ }
+ if($('status').textContent!=='В очереди — '+q.length)$('status').textContent='В очереди — '+q.length
+}
+for(let [id,type,v] of [['disco','dance',20],['battle','rap',25]])$(id).onclick=()=>{if(connected)return;const item={cents:v*100,nick:'Вы',type};credit(item);q.push(item);tick()}
+tick();
+let previous=0,sample=0,frames=0;
+function frame(now){
+ if(!sample)sample=now;
+ if(now-previous>=50){tick();previous=now}
+ frames++;
+ if(now-sample>=1500){
+ $('fps').textContent='Экран · '+Math.round(frames*1000/(now-sample))+' FPS · цель 60';
+ frames=0;sample=now
+ }
+ requestAnimationFrame(frame)
+}
+document.addEventListener('visibilitychange',()=>{sample=0;frames=0});
+requestAnimationFrame(frame);
+</script></html>
