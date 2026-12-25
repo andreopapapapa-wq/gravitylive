@@ -36,7 +36,7 @@ if(process.argv.includes('--prepare')){
  clips.forEach((c,i)=>{
    const wav=Buffer.from(rows[i]||'','base64')
    if(wav.length<1000||wav.toString('ascii',0,4)!=='RIFF')throw Error('Invalid voice clip '+i)
-   writeFileSync(dir+'/'+i+'.wav',wav)
+   writeFileSync(dir+'/y2-'+i+'.wav',wav)
  })
  console.log('Prepared',clips.length,'Silero clips')
  process.exit(0)
@@ -44,7 +44,7 @@ if(process.argv.includes('--prepare')){
 let next=0
 http.createServer(async(req,res)=>{
  function send(code,obj){res.writeHead(code,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});res.end(JSON.stringify(obj))}
- if(req.method==='GET'&&/^\/clips\/\d{1,3}\.wav$/.test(req.url)){
+ if(req.method==='GET'&&/^\/clips\/y2-\d{1,3}\.wav$/.test(req.url)){
   const file=dir+req.url.slice(6)
   if(!existsSync(file))return send(404,{})
   res.writeHead(200,{'Content-Type':'audio/wav','Cache-Control':'public, max-age=3600'})
