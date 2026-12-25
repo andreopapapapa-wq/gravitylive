@@ -1,6 +1,6 @@
 import {authorize,renew,callback} from './oauth.mjs'
 import {collect} from './donations.mjs'
-import {spawn} from 'node:child_process'
+import {spawn,spawnSync} from 'node:child_process'
 import {createInterface} from 'node:readline'
 let worker,job
 function voice(text,role,res,send){
@@ -22,13 +22,34 @@ function voice(text,role,res,send){
  worker.stdin.write(JSON.stringify({text,role})+'\n')
 }
 import http from 'node:http'
-import {readFileSync} from 'node:fs'
+import {readFileSync,writeFileSync,mkdirSync,existsSync} from 'node:fs'
 import {blocked} from './filter.mjs'
 const html=readFileSync(new URL('index.html',import.meta.url))
 const {GEMINI_API_KEY:key,STUDIO_PASSWORD:pass,PORT=10000}=process.env
+const dir=process.env.CLIP_DIR||'./clips'
+if(process.argv.includes('--prepare')){
+ const clips=JSON.parse(html.toString().match(/const clips=(.*)/)[1])
+ mkdirSync(dir,{recursive:true})
+ const run=spawnSync('python3',['voice.py'],{input:clips.map(c=>JSON.stringify(c)).join('\n')+'\n',encoding:'utf8',maxBuffer:32000000,stdio:['pipe','pipe','inherit']})
+ if(run.status!==0)throw Error('Silero build failed')
+ const rows=run.stdout.trim().split('\n')
+ clips.forEach((c,i)=>{
+   const wav=Buffer.from(rows[i]||'','base64')
+   if(wav.length<1000||wav.toString('ascii',0,4)!=='RIFF')throw Error('Invalid voice clip '+i)
+   writeFileSync(dir+'/'+i+'.wav',wav)
+ })
+ console.log('Prepared',clips.length,'Silero clips')
+ process.exit(0)
+}
 let next=0
 http.createServer(async(req,res)=>{
  function send(code,obj){res.writeHead(code,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});res.end(JSON.stringify(obj))}
+ if(req.method==='GET'&&/^\/clips\/\d{1,3}\.wav$/.test(req.url)){
+  const file=dir+req.url.slice(6)
+  if(!existsSync(file))return send(404,{})
+  res.writeHead(200,{'Content-Type':'audio/wav','Cache-Control':'public, max-age=3600'})
+  return res.end(readFileSync(file))
+ }
  if(req.url.startsWith('/callback?'))return callback(req,res)
  if(req.url==='/'&&req.method==='GET'){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});return res.end(html)}
  if(!['/ask','/voice','/donations','/login'].includes(req.url)||req.method!='POST')return send(404,{})

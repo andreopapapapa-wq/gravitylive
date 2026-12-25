@@ -1,6 +1,6 @@
 <!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>Гравити Фолз • Снежный эфир</title>
 <style>body{margin:0;background:#100e18;color:white;font:16px system-ui;text-align:center}svg,footer{width:min(100%,56.25vh,720px);margin:auto;display:block}button{padding:12px;background:#ffe5a7;border:0;border-radius:12px;font-weight:bold;margin:4px}text{stroke:none;fill:#fff4d4;font-family:Arial,sans-serif;font-weight:800;text-anchor:middle}.eye,.mouth,.host{transform-box:fill-box;transform-origin:center}.eye{animation:blink 4s infinite}#m .eye{animation-delay:-1s}@keyframes blink{95%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}.mouth{transform:scaleY(.18)}.talk .mouth{animation:say .32s infinite alternate}@keyframes say{to{transform:scaleY(1)}}.host{transform-origin:center bottom;animation:breathe 3s ease-in-out infinite alternate}@keyframes breathe{to{transform:translateY(-5px) rotate(1deg)}}.dance .host{animation:dance .44s ease-in-out infinite alternate}.dance #m{animation-delay:-.44s}@keyframes dance{from{transform:rotate(-7deg)}to{transform:translateY(-32px) rotate(7deg)}}#lights{opacity:0}.dance #lights{opacity:.42;animation:none}@keyframes color{to{filter:hue-rotate(360deg)}}.rap .talk{animation:breathe .2s infinite alternate}#snow{animation:fall 5s linear infinite}@keyframes fall{to{transform:translateY(120px)}}footer{padding:10px 0}.danger{display:none}.panic .danger{display:inline}.panic .mouth{display:none}.panic .eye{animation:none;transform:scale(1.06)}.panic .host{animation:shake .17s infinite alternate}@keyframes shake{to{transform:translate(2px,-3px)}}#bill{animation:hover 2s infinite alternate ease-in-out}@keyframes hover{to{transform:translateY(-13px)}}#storm{animation:storm 1.8s infinite alternate}@keyframes storm{to{opacity:.52}}input{display:block;width:90%;margin:8px auto;padding:10px;box-sizing:border-box;font:16px system-ui;border-radius:10px}form{padding:10px;background:#1a2539;margin-bottom:12px}#fps{font:14px monospace;color:#84efd2;margin-bottom:12px}.host,#snow,#bill{will-change:transform}.talk .mouth{animation:say .17s ease-in-out infinite alternate}.dance #lights{animation:glow 1.6s ease-in-out infinite alternate;fill:#ff459a}@keyframes glow{from{opacity:.08}to{opacity:.36}}.dance #blue{animation:glow 1.6s ease-in-out infinite alternate-reverse}#blue{opacity:0}#m.host{animation-delay:-.65s}.panic #m.host{animation-delay:-.12s}</style>
-<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg" stroke="#291724" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<section id="voice"></section><svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg" stroke="#291724" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
 <defs>
 <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#122344"/><stop offset="1" stop-color="#7acddd"/></linearGradient>
 <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#ffed96"/><stop offset="1" stop-color="#dc872b"/></linearGradient>
@@ -16,8 +16,8 @@
 <rect x="76" y="146" width="568" height="634" rx="158" fill="none" stroke="#321928" stroke-width="22"/>
 <path d="M0 8Q360 90 720 8" fill="none"/><g id="bulbs"/>
 <g aria-label="LIVE" fill="none"><path d="M296 41V68M424 41V68" stroke="#241321" stroke-width="8"/><rect x="270" y="66" width="180" height="100" rx="17" fill="#300f23" stroke="#160e1b" stroke-width="7"/><rect x="274" y="70" width="172" height="92" rx="13" stroke="#ed5464" stroke-width="3"/><path d="M288 89V143H312M326 89V143M343 89L360 143L377 89M430 89H398V143H430M398 115H425" stroke-width="32" stroke="#ff003e" opacity="0.1"/><path d="M288 89V143H312M326 89V143M343 89L360 143L377 89M430 89H398V143H430M398 115H425" stroke-width="23" stroke="#ff0033" opacity="0.2"/><path d="M288 89V143H312M326 89V143M343 89L360 143L377 89M430 89H398V143H430M398 115H425" stroke-width="16" stroke="#ff173d" opacity="0.4"/><path d="M288 89V143H312M326 89V143M343 89L360 143L377 89M430 89H398V143H430M398 115H425" stroke-width="11" stroke="#ff3745" opacity="0.8"/><path d="M288 89V143H312M326 89V143M343 89L360 143L377 89M430 89H398V143H430M398 115H425" stroke-width="7" stroke="#ff7865" opacity="1"/><path d="M288 89V143H312M326 89V143M343 89L360 143L377 89M430 89H398V143H430M398 115H425" stroke-width="3" stroke="#fffbdc" opacity="1"/></g>
-<rect x="38" y="183" width="644" height="143" rx="24" fill="#112639" stroke="#f4c274"/>
-<g id="podPanel"><text x="360" y="232" font-size="21" letter-spacing="3" style="fill:#ffce80">ДИППЕР И МЭЙБЛ • ПОДКАСТ</text><text x="360" y="285" font-size="35" id="topic">Следы у хижины</text></g>
+<rect id="questBg" display="none" x="38" y="183" width="644" height="143" rx="24" fill="#112639" stroke="#f4c274"/>
+
 <g id="endPanel" display="none"><text id="result" x="360" y="266" font-size="28"/></g>
 <g id="questPanel" display="none"><text x="360" y="222" font-size="23" style="fill:#ffd376" id="quest">КВЕСТ • ИЗГОНИ БИЛЛА ШИФРА</text>
 <text x="360" y="265" font-size="32" id="task">Напиши «уйди» в чат</text>
@@ -64,7 +64,7 @@
 <rect x="23" y="1078" width="674" height="180" rx="20" fill="#122636"/><text x="360" y="1116" font-size="24">ТОП ДОНАТЕРОВ</text><g id="rank"/>
 <g id="disco" style="cursor:pointer"><rect x="14" y="106" width="247" height="62" rx="19" fill="#653290" stroke="#ddafff"/><text x="137" y="145" font-size="21">20 ₽ · ДИСКОТЕКА</text></g>
 <g id="battle" style="cursor:pointer"><rect x="459" y="106" width="247" height="62" rx="19" fill="#a02a48" stroke="#ffb267"/><text x="582" y="145" font-size="21">25 ₽ · РЭП-БАТТЛ</text></g></svg>
-<footer><div id="fps">Замер частоты кадров…</div><section id="voice"></section><input type="password" id="pass" placeholder="Пароль студии (не ключ API)" autocomplete="off"><div id="ai" role="status">Для ИИ открой адрес сервера и введи пароль</div><button id="loginDA">Войти через DonationAlerts</button><button id="connect">Принимать донаты</button><button id="retry" hidden>Повторить пропущенные донаты</button><div id="da" role="status">Демо · платежи не подключены</div><div id="tests"><input type="number" id="amount" value="50" step="0.01"><input id="donorText" maxlength="500" value="Как вы встретите Новый год?"><button id="testPay">Тест доната без оплаты</button></div><form id="chat"><b>Вопрос для ИИ</b><input required id="nick" maxlength="18" aria-label="Ник" value="Снежок"><input required id="msg" maxlength="54" aria-label="Вопрос" placeholder="Напиши вопрос" value="Вы боитесь Билла?"><button>Отправить</button><div id="notice" role="status"></div></form>В демо плашки запускают тест без оплаты<br><button id="vote">Написать «уйди»</button><button id="fast">+10 «уйди»</button><button onclick="location.reload()">Сначала</button><div id="status"></div></footer>
+<footer><div id="fps">Замер частоты кадров…</div><input type="password" id="pass" placeholder="Пароль студии (не ключ API)" autocomplete="off"><div id="ai" role="status">Для ИИ открой адрес сервера и введи пароль</div><button id="loginDA">Войти через DonationAlerts</button><button id="connect">Принимать донаты</button><button id="retry" hidden>Повторить пропущенные донаты</button><div id="da" role="status">Демо · платежи не подключены</div><div id="tests"><input type="number" id="amount" value="50" step="0.01"><input id="donorText" maxlength="500" value="Как вы встретите Новый год?"><button id="testPay">Тест доната без оплаты</button></div><form id="chat"><b>Вопрос для ИИ</b><input required id="nick" maxlength="18" aria-label="Ник" value="Снежок"><input required id="msg" maxlength="54" aria-label="Вопрос" placeholder="Напиши вопрос" value="Вы боитесь Билла?"><button>Отправить</button><div id="notice" role="status"></div></form>В демо плашки запускают тест без оплаты<br><button id="vote">Написать «уйди»</button><button id="fast">+10 «уйди»</button><button onclick="location.reload()">Сначала</button><div id="status"></div></footer>
 <script>
 const $=id=>document.getElementById(id),scene=document.querySelector('svg');
 for(let i=0;i<10;i++)$('woods').innerHTML+='<use href="#tree" transform="translate('+i*80+' '+(440+i%3*34)+') scale(1.5)"/>';
@@ -103,8 +103,8 @@ function schedule(now){
  const key=panel+topic[0]
  if(schedule.last!==key){
   schedule.last=key
-  for(const id of ['questPanel','endPanel','podPanel'])$(id).setAttribute('display',panel===id?'inline':'none')
-  $('topic').textContent=topic[0]
+  for(const id of ['questPanel','endPanel'])$(id).setAttribute('display',panel===id?'inline':'none')
+  $('questBg').setAttribute('display',panel==='podPanel'?'none':'inline')
   $('result').textContent=n>=50?'Билл исчез! Спасибо, чат!':'Билл ушёл. Возвращаемся в эфир!'
   for(const id of ['vote','fast'])$(id).disabled=!active
  }
@@ -247,6 +247,7 @@ function animateSpeech(now){
  }
 }
 
+const clips=[{"text":"Кто оставил следы на крыше?","role":0},{"text":"Я! Искала место для снеговика.","role":1},{"text":"А зачем ему такой длинный хвост?","role":0},{"text":"Это шарф. Я увлеклась.","role":1},{"text":"Что подарим Пухле на Новый год?","role":0},{"text":"Я связала ему четыре носочка!","role":1},{"text":"Тогда зачем пятый?","role":0},{"text":"Это для пятачка. Холодно же!","role":1},{"text":"В дневнике появилась новая карта.","role":0},{"text":"Там есть путь к моим печенькам?","role":1},{"text":"Крестик прямо на холодильнике.","role":0},{"text":"Ура! Я снова верю в науку.","role":1},{"text":"Чат, вы тоже слышали этот шорох?","role":0},{"text":"Кажется, кто-то ест мишуру.","role":1},{"text":"Пухля, отойди от ёлки!","role":0},{"text":"Пухля тут. Диппер, ёлка жуёт сама!","role":1},{"text":"На снегу написано «Привет».","role":0},{"text":"Ответь им, чего ты ждёшь?","role":1},{"text":"А если это послание из будущего?","role":0},{"text":"Тогда спроси, где мои варежки!","role":1},{"text":"Я бы на минуту вернулся в лето.","role":0},{"text":"Зачем? Мы же только нарядили ёлку!","role":1},{"text":"Я забыл, где закопал свой клад.","role":0},{"text":"Под ёлкой. Лопату я уже принесла.","role":1},{"text":"Зачем ты повесила на ёлку ложки?","role":0},{"text":"Это сигнализация от гномов.","role":1},{"text":"Но они же пролезут под ветками.","role":0},{"text":"Поэтому на полу лежат вилки!","role":1},{"text":"Лампочки мигают по азбуке Морзе.","role":0},{"text":"И что они говорят?","role":1},{"text":"«Хватит меня распутывать».","role":0},{"text":"У неё такой же характер, как у тебя!","role":1},{"text":"Мой рэп разморозит арктический лёд!","role":0},{"text":"А мой даже ёлку плясать позовёт!","role":1},{"text":"Я в чаще нашёл заколдованный клад!","role":0},{"text":"Там мой прошлогодний лежит шоколад!","role":1},{"text":"Мэйбл, Билл за окном!","role":0},{"text":"Он смотрит прямо на нас!","role":1},{"text":"Чат, пишите «уйди»!","role":0},{"text":"Скорее, пока окно цело!","role":1}]
 const player=new Audio()
 let lastTick=Date.now();let enabled=false,seq=0,waiting=false
 $('voice').innerHTML='<button id="sound">Включить голоса</button><div id="audioStatus" role="status"></div>'
@@ -256,18 +257,19 @@ $('sound').onclick=()=>{
  if(enabled){
  player.src='data:audio/wav;base64,UklGRigAAABXQVZFZm10IBAAAAABAAEAgD4AAAB9AAACABAAZGF0YQQAAAAAAAAA'
  player.play().catch(()=>{})
- speak($('line').textContent,$('speaker').textContent.startsWith('МЭЙБЛ')?1:0)
+ if(mode!=='dance')speak($('line').textContent,lipsRole)
  }else{seq++;player.pause();waiting=false;$('audioStatus').textContent=''}
 }
 async function speak(text,role){
  if(!enabled)return
- if(!$('pass').value){$('audioStatus').textContent='Сначала введи пароль студии';return}
+ const clip=clips.findIndex(c=>c.text===text&&c.role===role)
+ if(clip<0&&!$('pass').value){$('audioStatus').textContent='Для сообщений зрителей введи пароль студии';return}
  const id=++seq
  waiting=true;player.pause()
  $('audioStatus').textContent='Подготовка голоса…'
  try{
- const r=await fetch('/voice',{method:'POST',headers:{Authorization:'Bearer '+encodeURIComponent($('pass').value),'Content-Type':'application/json'},body:JSON.stringify({text,role}),signal:AbortSignal.timeout(30000)})
- if(!r.ok)throw Error('Голос недоступен ('+r.status+')')
+ const r=clip>=0?await fetch('/clips/'+clip+'.wav'):await fetch('/voice',{method:'POST',headers:{Authorization:'Bearer '+encodeURIComponent($('pass').value),'Content-Type':'application/json'},body:JSON.stringify({text,role}),signal:AbortSignal.timeout(30000)})
+ if(r.status===401)throw Error('Проверь пароль студии');if(!r.ok)throw Error('Голос недоступен ('+r.status+')')
  const b=await r.blob();const buffer=await b.arrayBuffer()
  if(id!==seq)return
  if(player.src.startsWith('blob:'))URL.revokeObjectURL(player.src)

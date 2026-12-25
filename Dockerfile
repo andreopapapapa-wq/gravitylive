@@ -10,4 +10,6 @@ RUN python voice.py </dev/null
 COPY . .
 RUN node test.mjs && node verify.mjs
 ENV OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 MALLOC_ARENA_MAX=2
+ENV CLIP_DIR=/home/node/clips
+RUN node server.mjs --prepare
 CMD ["node","server.mjs"]
