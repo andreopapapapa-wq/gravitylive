@@ -24,7 +24,7 @@ function voice(text,role,res,send){
 import http from 'node:http'
 import {readFileSync,writeFileSync,mkdirSync,existsSync} from 'node:fs'
 import {blocked} from './filter.mjs'
-const html=readFileSync(new URL('index.html',import.meta.url))
+let html=readFileSync(new URL('index.html',import.meta.url))
 const {GEMINI_API_KEY:key,STUDIO_PASSWORD:pass,PORT=10000}=process.env
 const dir=process.env.CLIP_DIR||'./clips'
 if(process.argv.includes('--prepare')){
@@ -41,9 +41,21 @@ if(process.argv.includes('--prepare')){
  console.log('Prepared',clips.length,'Silero clips')
  process.exit(0)
 }
+html=html.toString().replace('/*levels*/[]',existsSync(dir+'/levels.json')?readFileSync(dir+'/levels.json','utf8'):'[]')
 let next=0
 http.createServer(async(req,res)=>{
  function send(code,obj){res.writeHead(code,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});res.end(JSON.stringify(obj))}
+ if(req.url==='/music/dance.mp3'||req.url==='/music/rap.mp3'){
+  const file=req.url.endsWith('dance.mp3')?'dance.mp3':dir+'/battle.mp3'
+  if(!existsSync(file))return send(404,{})
+  const data=readFileSync(file)
+  const range=/^bytes=(\d+)-(\d*)$/.exec(req.headers.range||'')
+  const a=range?Number(range[1]):0,b=range&&range[2]?Math.min(+range[2],data.length-1):data.length-1
+  if(a>b)return send(416,{})
+  if(range)res.setHeader('Content-Range','bytes '+a+'-'+b+'/'+data.length)
+  res.writeHead(range?206:200,{'Content-Type':'audio/mpeg','Content-Length':b-a+1,'Accept-Ranges':'bytes','Cache-Control':'public,max-age=3600'})
+  return res.end(data.subarray(a,b+1))
+ }
  if(req.method==='GET'&&/^\/clips\/v3-\d{1,3}\.wav$/.test(req.url)){
   const file=dir+req.url.slice(6)
   if(!existsSync(file))return send(404,{})
@@ -77,3 +89,4 @@ http.createServer(async(req,res)=>{
  send(200,{answer})
  }catch{send(502,{error:'Запрос не удался. Проверь подключение к Gemini.'})}
 }).listen(PORT,'0.0.0.0')
+
